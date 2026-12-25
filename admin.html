@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>SAPAT SERVIS AI — Premium Admin</title>
+<style>
+:root{
+ --bg:#090a0d;
+ --bg2:#101116;
+ --glass:rgba(255,255,255,.045);
+ --glass2:rgba(255,255,255,.075);
+ --gold:#d6b56d;
+ --gold2:#f2d99b;
+ --text:#f3f0e8;
+ --muted:#92939a;
+ --line:rgba(214,181,109,.19);
+ --red:#d66b70;
+ --green:#8bc9a1;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ color:var(--text);
+ background:
+ radial-gradient(ellipse at 15% 0%,rgba(177,135,58,.13),transparent 36%),
+ radial-gradient(ellipse at 90% 30%,rgba(113,91,53,.09),transparent 35%),
+ linear-gradient(145deg,#08090c,#111218 55%,#090a0d);
+ font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+}
+button,input,select{font:inherit}
+header{
+ position:relative;
+ padding:25px 22px;
+ border-bottom:1px solid var(--line);
+ background:rgba(8,9,12,.78);
+ backdrop-filter:blur(18px);
+}
+.header-inner{
+ max-width:1250px;margin:auto;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+ width:46px;height:46px;border:1px solid var(--gold);
+ border-radius:13px;display:grid;place-items:center;
+ color:var(--gold2);font-weight:900;font-size:18px;
+ background:linear-gradient(145deg,rgba(214,181,109,.18),rgba(255,255,255,.025));
+ box-shadow:0 0 24px rgba(214,181,109,.10);
+}
+.brand h1{font-size:19px;letter-spacing:2px;margin:0}
+.brand p{font-size:11px;letter-spacing:2.5px;color:var(--gold);margin:5px 0 0}
+.live{
+ color:var(--green);font-size:12px;white-space:nowrap;
+ border:1px solid rgba(139,201,161,.2);padding:8px 12px;border-radius:30px;
+ background:rgba(139,201,161,.06)
+}
+main{max-width:1250px;margin:28px auto;padding:0 18px 50px}
+.panel,.stat,.request{
+ background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+ border:1px solid var(--line);
+ border-radius:17px;
+ box-shadow:0 12px 35px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.035);
+ backdrop-filter:blur(16px);
+}
+.panel{padding:23px;margin-bottom:20px}
+h2,h3{font-weight:650}
+.panel h2,.panel h3{margin:0 0 18px}
+.eyebrow{
+ color:var(--gold);font-size:11px;letter-spacing:2px;
+ text-transform:uppercase;margin-bottom:8px
+}
+input,select{
+ width:100%;padding:13px 14px;margin:6px 0;
+ color:var(--text);background:rgba(0,0,0,.27);
+ border:1px solid rgba(255,255,255,.12);border-radius:10px;
+ outline:none;transition:.2s;
+}
+input:focus,select:focus{
+ border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,181,109,.09)
+}
+input::placeholder{color:#777982}
+select option{background:#17181d;color:white}
+button{
+ border:1px solid rgba(214,181,109,.38);
+ color:#17130a;
+ background:linear-gradient(135deg,#f0d99f,#bd9650);
+ padding:12px 16px;border-radius:10px;
+ font-weight:750;cursor:pointer;transition:.2s;
+}
+button:hover{filter:brightness(1.09);transform:translateY(-1px)}
+button:disabled{opacity:.48;cursor:default;transform:none}
+button.secondary{
+ color:var(--gold2);background:rgba(214,181,109,.08);
+ border-color:var(--line)
+}
+button.reject{
+ color:#f0b6b8;background:rgba(190,74,80,.12);
+ border-color:rgba(214,107,112,.35)
+}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+#login{max-width:440px;margin:55px auto;padding:28px}
+#login button{width:100%;margin-top:12px}
+.hidden{display:none!important}
+.stats{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;
+ margin-bottom:20px
+}
+.stat{padding:18px;min-height:105px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat b{
+ display:block;font-size:29px;color:var(--gold2);
+ margin-top:10px;font-weight:700
+}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-bottom:17px
+}
+.section-head h2{margin:0;font-size:19px}
+.tools{
+ display:grid;grid-template-columns:1.5fr 1fr auto;gap:10px;
+ align-items:center;margin-bottom:10px
+}
+.tools input,.tools select{margin:0}
+.tools button{white-space:nowrap}
+.muted{color:var(--muted);font-size:12px}
+#updated{margin:12px 0 18px}
+.request{
+ padding:19px;margin:13px 0;
+ border-color:rgba(255,255,255,.09);
+}
+.request.unseen{
+ border-color:rgba(214,181,109,.55);
+ box-shadow:0 0 22px rgba(214,181,109,.07),inset 3px 0 var(--gold)
+}
+.request-top{
+ display:flex;justify-content:space-between;align-items:flex-start;
+ gap:12px;flex-wrap:wrap
+}
+.request h3{margin:0 0 12px;font-size:16px;color:var(--gold2)}
+.new-label{color:var(--gold2);font-size:12px;font-weight:700}
+.request p{line-height:1.55;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+.request .muted{font-size:12px;color:var(--muted)}
+.status{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ font-size:11px;font-weight:700;
+ background:rgba(255,255,255,.07);color:#ddd
+}
+.status.pending{color:var(--gold2);background:rgba(214,181,109,.1)}
+.status.approved{color:var(--green);background:rgba(139,201,161,.1)}
+.status.rejected{color:#f0a4a7;background:rgba(214,107,112,.1)}
+.request input{max-width:260px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.actions button{flex:1;min-width:130px}
+.empty{
+ text-align:center;padding:38px 15px;color:var(--muted);
+ border:1px dashed rgba(214,181,109,.2);border-radius:13px
+}
+#loginError{color:#f0a4a7;margin-top:10px}
+.footer{
+ text-align:center;color:#666873;font-size:11px;
+ letter-spacing:1.5px;padding:20px
+}
+@media(max-width:850px){
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tools{grid-template-columns:1fr 1fr}
+ .tools input{grid-column:1/-1}
+}
+@media(max-width:560px){
+ header{padding:19px 15px}
+ .brand h1{font-size:16px}
+ .brand p{font-size:9px}
+ .logo{width:40px;height:40px}
+ main{padding:0 12px 35px;margin-top:18px}
+ .panel{padding:16px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:13px;min-height:88px}
+ .stat b{font-size:24px}
+ .tools{grid-template-columns:1fr}
+ .tools input{grid-column:auto}
+ .tools button{width:100%}
+ .request{padding:15px}
+ .actions{flex-direction:column}
+ .actions button{width:100%}
+ #login{margin:35px auto}
+}
+
+#notification-area{position:fixed;right:18px;top:18px;z-index:9999;width:min(370px,calc(100% - 36px));display:grid;gap:10px;pointer-events:none}
+.toast{pointer-events:auto;background:linear-gradient(145deg,#202127,#101116);border:1px solid #d6b56d;border-radius:15px;padding:16px;box-shadow:0 12px 40px #0009,0 0 22px #d6b56d30;animation:toastIn .3s ease}
+.toast strong{display:block;color:#f2d99b;margin-bottom:7px;letter-spacing:1px}
+.toast p{margin:5px 0;color:#f3f0e8;font-size:13px;overflow-wrap:anywhere}
+.toast button{margin-top:10px;width:100%}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+</head>
+<body>
+<div id="notification-area" aria-live="polite"></div>
+
+<header>
+ <div class="header-inner">
+  <div class="brand">
+   <div class="logo">S</div>
+   <div>
+    <h1>SAPAT SERVIS</h1>
+    <p>ARTIFICIAL INTELLIGENCE</p>
+   </div>
+  </div>
+  <div class="live">● СИСТЕМА</div>
+ </div>
+</header>
+
+<main>
+ <section class="panel" id="login">
+  <div class="eyebrow">Secure access</div>
+  <h2>Вход администратора</h2>
+  <p class="muted">Введите пароль для доступа к панели управления.</p>
+  <input id="token" type="password" placeholder="Пароль администратора" autocomplete="current-password">
+  <button onclick="login()">Войти в систему</button>
+  <div id="loginError"></div>
+ </section>
+
+ <section class="hidden" id="dashboard">
+  <div class="eyebrow">Overview / Управление</div>
+  <div class="stats">
+   <div class="stat"><span>Всего заявок</span><b id="total">0</b></div>
+   <div class="stat"><span>Новые</span><b id="pending">0</b></div>
+   <div class="stat"><span>Не просмотрены</span><b id="unseen">0</b></div>
+   <div class="stat"><span>Подтверждены</span><b id="approved">0</b></div>
+   <div class="stat"><span>Отклонены</span><b id="rejected">0</b></div>
+  </div>
+
+  <section class="panel">
+   <div class="section-head">
+    <div>
+     <div class="eyebrow">Client requests</div>
+     <h2>Управление заявками</h2>
+    </div>
+    <button class="secondary" onclick="loadRequests()">↻ Обновить</button>
+   </div>
+
+   <div class="tools">
+    <input id="search" placeholder="Поиск: имя, телефон, описание" oninput="renderRequests()">
+    <select id="filter" onchange="renderRequests()">
+     <option value="all">Все заявки</option>
+     <option value="pending">Новые</option>
+     <option value="approved">Подтверждённые</option>
+     <option value="rejected">Отклонённые</option>
+     <option value="unseen">Не просмотренные</option>
+    </select>
+    <button onclick="loadRequests()">Найти / обновить</button>
+   </div>
+
+   <div class="muted" id="updated">Ожидание данных...</div>
+   <div id="requests"><div class="empty">Загрузка заявок...</div></div>
+  </section>
+ </section>
+</main>
+
+<div class="footer">SAPAT SERVIS AI · PREMIUM ADMIN PANEL</div>
+
+<script>
+let adminToken='';
+let allRequests=[];
+let knownIds=null;
+let audioContext=null;
+
+async function playNotification(){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  audioContext=audioContext||new Audio();
+  if(audioContext.state==='suspended')await audioContext.resume();
+
+  [880,1046,880].forEach((frequency,i)=>{
+   const oscillator=audioContext.createOscillator();
+   const gain=audioContext.createGain();
+   const time=audioContext.currentTime+i*0.22;
+   oscillator.connect(gain);
+   gain.connect(audioContext.destination);
+   oscillator.type='sine';
+   oscillator.frequency.setValueAtTime(frequency,time);
+   gain.gain.setValueAtTime(0.001,time);
+   gain.gain.linearRampToValueAtTime(0.28,time+0.035);
+   gain.gain.exponentialRampToValueAtTime(0.001,time+0.19);
+   oscillator.start(time);
+   oscillator.stop(time+0.2);
+  });
+ }catch(e){
+  console.log('Звук недоступен:',e);
+ }
+}
+
+function showNotification(item){
+ const area=document.getElementById('notification-area');
+ if(!area){console.error('Notification area missing');return;}
+ Object.assign(area.style,{
+  position:'fixed',top:'15px',right:'15px',left:'15px',
+  zIndex:'2147483647',display:'flex',flexDirection:'column',
+  alignItems:'flex-end',gap:'10px',pointerEvents:'none'
+ });
+ const toast=document.createElement('div');
+ toast.className='toast';
+ Object.assign(toast.style,{
+  display:'block',visibility:'visible',opacity:'1',
+  width:'min(370px,100%)',padding:'18px',
+  background:'#17181d',color:'#ffffff',
+  border:'2px solid #d6b56d',borderRadius:'15px',
+  boxShadow:'0 8px 35px rgba(0,0,0,.8)',
+  pointerEvents:'auto',position:'relative'
+ });
+ toast.innerHTML=
+  '<strong>◆ НОВАЯ ЗАЯВКА SAPAT SERVIS</strong>'+
+  '<p>Клиент: '+escapeHtml(item.name)+'</p>'+
+  '<p>Телефон: '+escapeHtml(item.phone)+'</p>'+
+  '<p>Тип: '+escapeHtml(item.request_type)+'</p>'+
+  '<button type="button">Открыть заявку</button>';
+ toast.querySelector('button').addEventListener('click',()=>{
+  document.getElementById('requests').scrollIntoView({behavior:'smooth'});
+  toast.remove();
+ });
+ area.appendChild(toast);
+ setTimeout(()=>toast.remove(),10000);
+}
+
+async function login(){
+ const field=document.getElementById('token');
+ adminToken=field.value.trim();
+ const error=document.getElementById('loginError');
+
+ if(!adminToken){
+  error.textContent='Введите пароль администратора';
+  return;
+ }
+
+ try{
+  const r=await fetch('/api/admin/requests',{
+   headers:{'x-admin-token':adminToken}
+  });
+  if(!r.ok){
+   error.textContent='Неверный пароль или ошибка сервера';
+   adminToken='';
+   return;
+  }
+  allRequests=await r.json();
+  knownIds=new Set(allRequests.map(x=>String(x.id)));
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  renderRequests();
+  loadRequests();
+ }catch(e){
+  error.textContent='Нет соединения с сервером';
+  adminToken='';
+ }
+}
+
+async function loadRequests(){
+ if(!adminToken)return;
+ try{
+  const r=await fetch('/api/admin/requests',{
+   headers:{'x-admin-token':adminToken}
+  });
+  if(r.status===401){
+   alert('Сессия завершена. Войдите снова.');
+   location.reload();
+   return;
+  }
+  if(!r.ok)throw new Error('Ошибка загрузки');
+  const fresh=await r.json();
+
+  if(knownIds!==null){
+   const newItems=fresh.filter(x=>!knownIds.has(String(x.id)));
+   if(newItems.length){
+    await playNotification();
+    newItems.forEach(showNotification);
+  }
+  }
+
+  knownIds=new Set(fresh.map(x=>String(x.id)));
+  allRequests=fresh;
+  renderRequests();
+ }catch(e){
+  document.getElementById('updated').textContent='Нет соединения с сервером';
+ }
+}
+
+function statusName(status){
+ return status==='approved'?'Подтверждена':
+        status==='rejected'?'Отклонена':'Новая';
+}
+
+function renderRequests(){
+ document.getElementById('total').textContent=allRequests.length;
+ document.getElementById('pending').textContent=allRequests.filter(x=>x.status==='pending').length;
+ document.getElementById('unseen').textContent=allRequests.filter(x=>!x.admin_seen).length;
+ document.getElementById('approved').textContent=allRequests.filter(x=>x.status==='approved').length;
+ document.getElementById('rejected').textContent=allRequests.filter(x=>x.status==='rejected').length;
+
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const f=document.getElementById('filter').value;
+
+ const items=allRequests.filter(x=>{
+  const matchStatus=f==='all'||(f==='unseen'?!x.admin_seen:x.status===f);
+  const matchText=(String(x.name||'')+' '+String(x.phone||'')+' '+String(x.description||'')).toLowerCase().includes(q);
+  return matchStatus&&matchText;
+ });
+
+ const root=document.getElementById('requests');
+ if(!items.length){
+  root.innerHTML='<div class="empty">Заявок не найдено</div>';
+ }else{
+  root.innerHTML=items.map(x=>`
+   <article class="request ${x.admin_seen?'':'unseen'}">
+    <div class="request-top">
+     <h3>Заявка №${escapeHtml(x.id)} — ${escapeHtml(x.request_type)}</h3>
+     <span class="status ${escapeHtml(x.status)}">${statusName(x.status)}</span>
+    </div>
+    ${x.admin_seen?'':'<p class="new-label">◆ НОВАЯ — НЕ ПРОСМОТРЕНА</p>'}
+    <p><b>${escapeHtml(x.name)}</b> · ${escapeHtml(x.phone)}</p>
+    <p>${escapeHtml(x.description)}</p>
+    <p class="muted">Дата: ${x.created_at?new Date(x.created_at).toLocaleString('ru-RU'):'не указана'}</p>
+    ${x.preferred_date?`<p>Желаемая дата: ${escapeHtml(x.preferred_date)}</p>`:''}
+    ${x.preferred_time?`<p>Желаемое время: ${escapeHtml(x.preferred_time)}</p>`:''}
+    ${x.admin_approved?'<p class="muted">Подтверждена администратором</p>':''}
+    <input id="price-${escapeHtml(x.id)}" type="number" min="0" step="1" placeholder="Стоимость в сомах" value="${x.estimated_price??''}">
+    <button class="secondary" onclick="markSeen('${escapeHtml(x.id)}')" ${x.admin_seen?'disabled':''}>
+     ${x.admin_seen?'✓ Просмотрено':'Отметить просмотренной'}
+    </button>
+    <div class="actions">
+     <button onclick="updateRequest('${escapeHtml(x.id)}','approved')">Подтвердить</button>
+     <button class="reject" onclick="updateRequest('${escapeHtml(x.id)}','rejected')">Отклонить</button>
+    </div>
+   </article>
+  `).join('');
+ }
+
+ document.getElementById('updated').textContent='Последнее обновление: '+new Date().toLocaleTimeString('ru-RU');
+}
+
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+async function markSeen(id){
+ try{
+  const r=await fetch('/api/admin/requests/'+encodeURIComponent(id)+'/seen',{
+   method:'PATCH',
+   headers:{'x-admin-token':adminToken}
+  });
+  if(!r.ok){
+   alert('Не удалось отметить заявку');
+   return;
+  }
+  await loadRequests();
+ }catch(e){
+  alert('Нет соединения с сервером');
+ }
+}
+
+async function updateRequest(id,status){
+ const field=document.getElementById('price-'+id);
+ const price=field?field.value:'';
+
+ try{
+  const r=await fetch('/api/admin/requests/'+encodeURIComponent(id),{
+   method:'PATCH',
+   headers:{
+    'Content-Type':'application/json',
+    'x-admin-token':adminToken
+   },
+   body:JSON.stringify({status,estimated_price:price})
+  });
+  if(!r.ok){
+   alert('Не удалось изменить заявку');
+   return;
+  }
+  alert(status==='approved'?'Заявка подтверждена':'Заявка отклонена');
+  await loadRequests();
+ }catch(e){
+  alert('Нет соединения с сервером');
+ }
+}
+
+document.getElementById('token').addEventListener('keydown',e=>{
+ if(e.key==='Enter')login();
+});
+
+setInterval(()=>{
+ if(adminToken)loadRequests();
+},15000);
+</script>
+</body>
+</html>
