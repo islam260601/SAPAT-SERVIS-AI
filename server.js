@@ -51,7 +51,7 @@ function adminAuth(req, res, next) {
 }
 
 app.get('/', (req, res) => {
-  res.send('SAPAT SERVIS AI ONLINE');
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/sw.js', (req, res) => {
